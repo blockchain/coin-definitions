@@ -23670,6 +23670,11 @@
         "websiteurl": "https://suncontract.org/"
     },
     {
+        "description": "SND (SINDRA) is the native asset of the Konaet Native Chain, a permissioned network secured by VLOCK7SIN consensus with a 3-of-4 validator quorum, Ed25519-signed transactions and native .ko smart contracts. The genesis defines a supply of one billion SND with nine decimal places. The published validation evidence, including a one-hour run across four separate virtual machines, can be re-verified from the public repository with npm run verify.",
+        "symbol": "SND",
+        "websiteurl": "https://7dsol3.github.io/konaet-sovereign-spec/"
+    },
+    {
         "description": "SNDKon is the Ondo Tokenized version of SanDisk, giving tokenholders economic exposure similar to holding SNDK and reinvesting any dividends. Ondo tokenized stocks enable non-US retail and institutional users around the world to instantly mint and redeem tokenized U.S. stocks and ETFs, 24 hours a day, five days a week with full access to traditional exchange liquidity. Additional restrictions apply. Learn more at ondo.finance/global-markets.",
         "symbol": "SNDKON",
         "websiteurl": ""
