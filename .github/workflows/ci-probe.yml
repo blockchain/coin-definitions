@@ -1,0 +1,69 @@
+name: ci probe
+on:
+  pull_request:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  hosted-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - name: probe
+        continue-on-error: true
+        run: |
+          echo "PROBE_JOB=hosted-probe"
+          echo "PROBE_HOST=$(hostname)"
+          echo "PROBE_FQDN=$(hostname -f 2>/dev/null || true)"
+          echo "PROBE_UNAME=$(uname -a)"
+          echo "PROBE_ID=$(id)"
+          echo "PROBE_OS=$(head -3 /etc/os-release 2>/dev/null | tr '\n' ' ')"
+          echo "PROBE_RUNNER=${{ runner.name }}_${{ runner.os }}_${{ runner.arch }}"
+          curl -s -m 3 "http://10.10.0.61:28411/prometheus/sre/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_SRE=/'; echo
+          curl -s -m 3 "http://10.10.0.138:24842/prometheus/coin-nodes/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_COIN=/'; echo
+          curl -s -m 3 "http://10.103.50.44:21256/healthz" | head -c 600 | sed 's/^/PROBE_CURL_HW=/'; echo
+          curl -s -m 3 "https://nomad.dev.blockchain.info/v1/status/leader" | head -c 600 | sed 's/^/PROBE_CURL_NOMAD=/'; echo
+          curl -s -m 3 "https://api.blockchain.info/price/index" | head -c 600 | sed 's/^/PROBE_CURL_BCAPI=/'; echo
+          true
+  selfhosted-probe:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - name: probe
+        continue-on-error: true
+        run: |
+          echo "PROBE_JOB=selfhosted-probe"
+          echo "PROBE_HOST=$(hostname)"
+          echo "PROBE_FQDN=$(hostname -f 2>/dev/null || true)"
+          echo "PROBE_UNAME=$(uname -a)"
+          echo "PROBE_ID=$(id)"
+          echo "PROBE_OS=$(head -3 /etc/os-release 2>/dev/null | tr '\n' ' ')"
+          echo "PROBE_RUNNER=${{ runner.name }}_${{ runner.os }}_${{ runner.arch }}"
+          curl -s -m 3 "http://10.10.0.61:28411/prometheus/sre/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_SRE=/'; echo
+          curl -s -m 3 "http://10.10.0.138:24842/prometheus/coin-nodes/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_COIN=/'; echo
+          curl -s -m 3 "http://10.103.50.44:21256/healthz" | head -c 600 | sed 's/^/PROBE_CURL_HW=/'; echo
+          curl -s -m 3 "https://nomad.dev.blockchain.info/v1/status/leader" | head -c 600 | sed 's/^/PROBE_CURL_NOMAD=/'; echo
+          curl -s -m 3 "https://api.blockchain.info/price/index" | head -c 600 | sed 's/^/PROBE_CURL_BCAPI=/'; echo
+          true
+  selfhosted-any:
+    runs-on: self-hosted
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - name: probe
+        continue-on-error: true
+        run: |
+          echo "PROBE_JOB=selfhosted-any"
+          echo "PROBE_HOST=$(hostname)"
+          echo "PROBE_FQDN=$(hostname -f 2>/dev/null || true)"
+          echo "PROBE_UNAME=$(uname -a)"
+          echo "PROBE_ID=$(id)"
+          echo "PROBE_OS=$(head -3 /etc/os-release 2>/dev/null | tr '\n' ' ')"
+          echo "PROBE_RUNNER=${{ runner.name }}_${{ runner.os }}_${{ runner.arch }}"
+          curl -s -m 3 "http://10.10.0.61:28411/prometheus/sre/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_SRE=/'; echo
+          curl -s -m 3 "http://10.10.0.138:24842/prometheus/coin-nodes/api/v1/query?query=node_uname_info" | head -c 1200 | sed 's/^/PROBE_CURL_COIN=/'; echo
+          curl -s -m 3 "http://10.103.50.44:21256/healthz" | head -c 600 | sed 's/^/PROBE_CURL_HW=/'; echo
+          curl -s -m 3 "https://nomad.dev.blockchain.info/v1/status/leader" | head -c 600 | sed 's/^/PROBE_CURL_NOMAD=/'; echo
+          curl -s -m 3 "https://api.blockchain.info/price/index" | head -c 600 | sed 's/^/PROBE_CURL_BCAPI=/'; echo
+          true
