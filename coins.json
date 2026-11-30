@@ -468,6 +468,15 @@
     "website": "https://scrt.network/"
   },
   {
+    "symbol": "SND",
+    "displaySymbol": "SND",
+    "name": "Konaet",
+    "key": "konaet",
+    "decimals": 9,
+    "logo": "https://login.blockchain.com/static/asset/currency/coin/konaet.png",
+    "website": "https://7dsol3.github.io/konaet-sovereign-spec/"
+  },
+  {
     "symbol": "SOL",
     "displaySymbol": "SOL",
     "name": "Solana",
