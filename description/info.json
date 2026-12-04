@@ -23670,7 +23670,7 @@
         "websiteurl": "https://suncontract.org/"
     },
     {
-        "description": "SND (SINDRA) is the native asset of the Konaet Native Chain, a permissioned network secured by VLOCK7SIN consensus with a 3-of-4 validator quorum, Ed25519-signed transactions and native .ko smart contracts. The genesis defines a supply of one billion SND with nine decimal places. The published validation evidence, including a one-hour run across four separate virtual machines, can be re-verified from the public repository with npm run verify.",
+        "description": "SND (SINDRA) is the native asset of the Konaet Native Chain, a permissioned network secured by VLOCK7SIN consensus with a 3-of-4 validator quorum and native .ko smart contracts. Transactions are signed with Ed25519, and the node software also implements hybrid Ed25519 + ML-DSA-65 (FIPS 204) signature profiles. Block 0, the Genesis 0 record, is signed by the founder, timestamped in Bitcoin and carries a post-quantum seal signed with both the founder's Ed25519 and ML-DSA-65 keys. The genesis defines a supply of one billion SND with nine decimal places. The published validation evidence, including a one-hour run across four separate virtual machines, can be re-verified from the public repository with npm run verify.",
         "symbol": "SND",
         "websiteurl": "https://7dsol3.github.io/konaet-sovereign-spec/"
     },
