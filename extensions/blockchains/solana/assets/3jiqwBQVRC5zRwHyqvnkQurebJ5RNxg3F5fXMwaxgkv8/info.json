@@ -1,0 +1,10 @@
+{
+    "name": "Compliant Naira",
+    "symbol": "CNGN",
+    "displaySymbol": "cNGN",
+    "decimals": 6,
+    "status": "active",
+    "website": "https://cngn.co",
+    "type": "SOLANA_TOKEN",
+    "id": "3jiqwBQVRC5zRwHyqvnkQurebJ5RNxg3F5fXMwaxgkv8"
+}
