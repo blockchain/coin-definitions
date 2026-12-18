@@ -1,0 +1,10 @@
+{
+    "name": "Compliant Naira",
+    "symbol": "CNGN",
+    "displaySymbol": "cNGN",
+    "decimals": 6,
+    "status": "active",
+    "website": "https://cngn.co",
+    "type": "ERC20",
+    "id": "0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab"
+}
