@@ -3204,6 +3204,15 @@
         "website": "https://indexed.finance"
     },
     {
+        "address": "0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab",
+        "decimals": 6,
+        "displaySymbol": "cNGN",
+        "logo": "https://raw.githubusercontent.com/blockchain/coin-definitions/master/extensions/blockchains/ethereum/assets/0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab/logo.png",
+        "name": "Compliant Naira",
+        "symbol": "CNGN",
+        "website": "https://cngn.co"
+    },
+    {
         "address": "0x18084fbA666a33d37592fA2633fD49a74DD93a88",
         "decimals": 18,
         "displaySymbol": "TBTC",

@@ -1,0 +1,10 @@
+{
+    "name": "Compliant Naira",
+    "symbol": "CNGN",
+    "displaySymbol": "cNGN",
+    "decimals": 6,
+    "status": "active",
+    "website": "https://cngn.co",
+    "type": "BEP20",
+    "id": "0xa8aea66b361a8d53e8865c62d142167af28af058"
+}
